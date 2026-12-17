@@ -20,7 +20,7 @@ Keep it in a safe place. Without it the keys in `dv-signer` and in its backups c
 
 If a firewall is enabled, open ports 80 and 443.
 
-## dv-signer on a separate server
+## dv-signer on a separate server {#separate-signer}
 
 The keys can be kept on a separate server that only `dv-processing` connects to.
 
@@ -48,7 +48,7 @@ If the code has expired, create a new one on the `dv-signer` server:
 sudo dv-signer admin join-token --addr signer.example.com:9443 --replace
 ```
 
-## Connecting dv-processing to dv-signer by hand
+## Connecting dv-processing to dv-signer by hand {#manual-join}
 
 From version 0.10 on, `dv-processing` does not start without `dv-signer`. The `dv-processing` and `dv-merchant` packages can be installed earlier, but `dv-processing` works only after it is connected to an installed and unlocked `dv-signer`. `dv-merchant` issues wallets and makes withdrawals through `dv-processing`, so it works only after that too.
 

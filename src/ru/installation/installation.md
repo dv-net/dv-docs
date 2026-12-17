@@ -20,7 +20,7 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 
 Если firewall включён, откройте порты 80 и 443.
 
-## dv-signer на отдельном сервере
+## dv-signer на отдельном сервере {#separate-signer}
 
 Ключи можно держать на отдельном сервере, к которому подключается только `dv-processing`.
 
@@ -48,7 +48,7 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 sudo dv-signer admin join-token --addr signer.example.com:9443 --replace
 ```
 
-## Ручное подключение dv-processing к dv-signer
+## Ручное подключение dv-processing к dv-signer {#manual-join}
 
 Начиная с версии 0.10 `dv-processing` без `dv-signer` не запускается. Пакеты `dv-processing` и `dv-merchant` можно поставить раньше, но работать `dv-processing` начнёт только после подключения к уже установленному и разблокированному `dv-signer`. `dv-merchant` выдаёт кошельки и делает выводы через `dv-processing`, поэтому тоже заработает только после этого.
 

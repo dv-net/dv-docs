@@ -28,7 +28,7 @@ On the `dv-processing` server run:
 sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 ```
 
-If `dv-signer` is to run on a separate server, install it there first (see [dv-signer on a separate server](./installation.md#dv-signer-on-a-separate-server)), then run the printed command with `DV_SIGNER_JOIN=<code>` on the `dv-processing` server.
+If `dv-signer` is to run on a separate server, install it there first (see [dv-signer on a separate server](./installation.md#separate-signer)), then run the printed command with `DV_SIGNER_JOIN=<code>` on the `dv-processing` server.
 
 The script shows the plan and asks `Continue? [y/N]`. Nothing is changed before you answer. Then it:
 
@@ -88,7 +88,7 @@ sudo rm -rf /root/dv-upgrade-<date>
 
 Until it is deleted, root sees a reminder at every login. Once all `/root/dv-upgrade-*` folders are deleted, the reminder removes itself.
 
-## Later updates
+## Later updates {#later-updates}
 
 After the move to 0.10, `dv-processing` and `dv-merchant` are updated from the admin panel as before. The connection to `dv-signer` is kept by the update.
 

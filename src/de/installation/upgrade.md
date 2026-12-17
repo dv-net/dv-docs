@@ -1,105 +1,105 @@
-# Upgrade to dv-signer
+# Upgrade auf dv-signer
 
-From version 0.10 on, `dv-processing` signs transactions only through `dv-signer` and does not start without it. An existing installation is upgraded with the same script as the installation:
+Ab Version 0.10 signiert `dv-processing` Transaktionen nur über `dv-signer` und startet ohne ihn nicht. Eine bestehende Installation wird mit demselben Skript aktualisiert wie bei der Installation:
 
 ```bash
 sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 ```
 
-The steps and what to do after the upgrade are described below.
+Die Schritte und was nach dem Upgrade zu tun ist, sind unten beschrieben.
 
-::: warning Do not update dv-processing to 0.10 with yum/apt or from the admin panel
-`dv-processing` would be updated without `dv-signer` and would not start. Upgrade only with the script: it installs `dv-signer` and makes a backup first, and updates `dv-processing` after that.
+::: warning Aktualisieren Sie dv-processing nicht über yum/apt oder das Admin-Panel auf 0.10
+`dv-processing` würde ohne `dv-signer` aktualisiert und nicht starten. Aktualisieren Sie nur mit dem Skript: es installiert zuerst `dv-signer`, erstellt eine Sicherung und aktualisiert erst danach `dv-processing`.
 
-The script is needed only for the move to 0.10. Later versions of `dv-processing` and `dv-merchant` are updated as usual, from the admin panel (see [Later updates](#later-updates)).
+Das Skript ist nur für den Wechsel auf 0.10 nötig. Spätere Versionen von `dv-processing` und `dv-merchant` werden wie gewohnt über das Admin-Panel aktualisiert (siehe [Spätere Updates](#later-updates)).
 :::
 
-## Before the upgrade
+## Vor dem Upgrade
 
-- Make sure `dv-processing` is installed on this server: the files `/home/dv/processing/dv-processing` and `/home/dv/processing/config.yaml` exist. Without them the script starts a **new installation**, not an upgrade.
-- Prepare a safe place for the `dv-signer` master password. It is not stored anywhere and can not be recovered.
-- Withdrawals wait while the keys are moved into `dv-signer`. Choose a time of low load.
+- Stellen Sie sicher, dass `dv-processing` auf diesem Server installiert ist: die Dateien `/home/dv/processing/dv-processing` und `/home/dv/processing/config.yaml` existieren. Ohne sie startet das Skript eine **neue Installation** statt eines Upgrades.
+- Legen Sie einen sicheren Ort für das Master-Passwort von `dv-signer` fest. Es wird nirgends gespeichert und kann nicht wiederhergestellt werden.
+- Solange die Schlüssel nach `dv-signer` übertragen werden, warten Auszahlungen. Wählen Sie eine Zeit mit geringer Last.
 
 ## Upgrade
 
-On the `dv-processing` server run:
+Führen Sie auf dem `dv-processing`-Server aus:
 
 ```bash
 sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 ```
 
-If `dv-signer` is to run on a separate server, install it there first (see [dv-signer on a separate server](./installation.md#dv-signer-on-a-separate-server)), then run the printed command with `DV_SIGNER_JOIN=<code>` on the `dv-processing` server.
+Soll `dv-signer` auf einem separaten Server laufen, installieren Sie ihn zuerst dort (siehe [dv-signer auf einem separaten Server](./installation.md#separate-signer)) und führen Sie dann auf dem `dv-processing`-Server den ausgegebenen Befehl mit `DV_SIGNER_JOIN=<code>` aus.
 
-The script shows the plan and asks `Continue? [y/N]`. Nothing is changed before you answer. Then it:
+Das Skript zeigt den Plan und fragt `Continue? [y/N]`. Vor Ihrer Antwort wird nichts geändert. Danach:
 
-1. installs `dv-signer` and asks you to create the master password. Until `dv-signer` is ready, `dv-processing` keeps working as before;
-2. stops `dv-processing` and saves a backup of its database, config and binary to `/root/dv-upgrade-<date>`;
-3. updates `dv-processing` and connects it to `dv-signer`;
-4. waits until the keys of all owners are moved into `dv-signer`. Nothing is deleted in `dv-processing`;
-5. updates `dv-merchant` and `dv-updater`;
-6. makes a backup of `dv-signer`.
+1. installiert es `dv-signer` und fragt nach einem neuen Master-Passwort. Bis `dv-signer` bereit ist, arbeitet `dv-processing` wie bisher;
+2. stoppt es `dv-processing` und sichert Datenbank, Konfiguration und Binärdatei nach `/root/dv-upgrade-<datum>`;
+3. aktualisiert es `dv-processing` und verbindet es mit `dv-signer`;
+4. wartet es, bis die Schlüssel aller Eigentümer nach `dv-signer` übertragen sind. In `dv-processing` wird dabei nichts gelöscht;
+5. aktualisiert es `dv-merchant` und `dv-updater`;
+6. erstellt es eine Sicherung von `dv-signer`.
 
-The configs of `dv-processing` and `dv-merchant` are not overwritten. Only the `signer:` section is added to `/home/dv/processing/config.yaml`.
+Die Konfigurationen von `dv-processing` und `dv-merchant` werden nicht überschrieben. Zu `/home/dv/processing/config.yaml` wird nur der Abschnitt `signer:` hinzugefügt.
 
-If something goes wrong, fix the cause and run the script again: it continues where it stopped.
+Wenn etwas schiefgeht, beheben Sie die Ursache und führen Sie das Skript erneut aus: es macht dort weiter, wo es aufgehört hat.
 
-## After the upgrade
+## Nach dem Upgrade
 
-The script prints these steps at the end. They are also saved to `/root/dv-upgrade-<date>/README.txt`.
+Das Skript gibt diese Schritte am Ende aus. Sie werden auch in `/root/dv-upgrade-<datum>/README.txt` gespeichert.
 
-### 1. Check the merchant
+### 1. Prüfen Sie den Merchant
 
-In the admin panel check that:
+Prüfen Sie im Admin-Panel, dass:
 
-- the balances and wallets of the stores are the same as before the upgrade;
-- a new wallet is issued to a customer;
-- a payment to it is credited;
-- a transfer (withdrawal) goes through.
+- die Guthaben und Wallets der Shops dieselben sind wie vor dem Upgrade;
+- einem Kunden eine neue Wallet vergeben wird;
+- eine Zahlung darauf gutgeschrieben wird;
+- eine Auszahlung (Transfer) durchgeht.
 
-### 2. Wipe the secrets in dv-processing
+### 2. Löschen Sie die Geheimnisse in dv-processing
 
-The mnemonics, passphrases and 2FA secrets of the owners are in `dv-signer` now, but copies are left in the `dv-processing` database. Wipe them. `dv-signer` must be running and unlocked (`sudo dv-signer admin status`).
+Die Mnemonics, Passphrasen und 2FA-Geheimnisse der Eigentümer liegen jetzt in `dv-signer`, aber Kopien sind in der Datenbank von `dv-processing` geblieben. Löschen Sie sie. `dv-signer` muss laufen und entsperrt sein (`sudo dv-signer admin status`).
 
-First the check. It changes nothing; every owner must be `ok`:
+Zuerst die Prüfung. Sie ändert nichts; jeder Eigentümer muss `ok` sein:
 
 ```bash
 sudo -u dv sh -c 'cd /home/dv/processing && ./dv-processing signer wipe-secrets -c config.yaml'
 ```
 
-Then wipe:
+Dann löschen:
 
 ```bash
 sudo -u dv sh -c 'cd /home/dv/processing && ./dv-processing signer wipe-secrets -c config.yaml --confirm'
 ```
 
-::: danger Wiping can not be undone
-Afterwards the mnemonics are only in `dv-signer` and its backups, which open only with the master password. Before wiping make sure a `dv-signer` backup exists (`/var/lib/dv-signer/backup`) and the master password is written down.
+::: danger Das Löschen kann nicht rückgängig gemacht werden
+Danach liegen die Mnemonics nur noch in `dv-signer` und seinen Sicherungen, die sich nur mit dem Master-Passwort öffnen lassen. Stellen Sie vor dem Löschen sicher, dass eine Sicherung von `dv-signer` existiert (`/var/lib/dv-signer/backup`) und das Master-Passwort notiert ist.
 :::
 
-Owners that fail the check are not wiped and stay as they are.
+Eigentümer, die die Prüfung nicht bestehen, werden nicht gelöscht und bleiben unverändert.
 
-### 3. Delete the upgrade backup
+### 3. Löschen Sie die Upgrade-Sicherung
 
-`/root/dv-upgrade-<date>` holds the mnemonics of all owners **in the clear**. When everything is checked, delete it:
+`/root/dv-upgrade-<datum>` enthält die Mnemonics aller Eigentümer **im Klartext**. Wenn alles geprüft ist, löschen Sie sie:
 
 ```bash
-sudo rm -rf /root/dv-upgrade-<date>
+sudo rm -rf /root/dv-upgrade-<datum>
 ```
 
-Until it is deleted, root sees a reminder at every login. Once all `/root/dv-upgrade-*` folders are deleted, the reminder removes itself.
+Solange sie nicht gelöscht ist, sieht root bei jeder Anmeldung eine Erinnerung. Sobald alle Ordner `/root/dv-upgrade-*` gelöscht sind, entfernt sich die Erinnerung selbst.
 
-## Later updates
+## Spätere Updates {#later-updates}
 
-After the move to 0.10, `dv-processing` and `dv-merchant` are updated from the admin panel as before. The connection to `dv-signer` is kept by the update.
+Nach dem Wechsel auf 0.10 werden `dv-processing` und `dv-merchant` wie bisher über das Admin-Panel aktualisiert. Die Verbindung zu `dv-signer` bleibt beim Update erhalten.
 
-`dv-signer` is not updated from the admin panel. Update it with the package manager on the `dv-signer` server:
+`dv-signer` wird nicht über das Admin-Panel aktualisiert. Aktualisieren Sie ihn mit dem Paketmanager auf dem `dv-signer`-Server:
 
 ```bash
 sudo yum install dv-signer      # CentOS / RHEL
 sudo apt install dv-signer      # Debian / Ubuntu
 ```
 
-The update restarts `dv-signer` and locks the vault. Unlock it right after the update, otherwise withdrawals wait:
+Das Update startet `dv-signer` neu und sperrt den Tresor. Entsperren Sie ihn direkt nach dem Update, sonst warten Auszahlungen:
 
 ```bash
 sudo dv-signer admin unlock

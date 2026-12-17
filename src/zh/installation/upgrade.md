@@ -1,105 +1,105 @@
-# Upgrade to dv-signer
+# 升级到 dv-signer
 
-From version 0.10 on, `dv-processing` signs transactions only through `dv-signer` and does not start without it. An existing installation is upgraded with the same script as the installation:
+从 0.10 版本起，`dv-processing` 只通过 `dv-signer` 签署交易，没有它就无法启动。已有的安装使用与安装相同的脚本升级：
 
 ```bash
 sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 ```
 
-The steps and what to do after the upgrade are described below.
+具体步骤以及升级后需要做的事情见下文。
 
-::: warning Do not update dv-processing to 0.10 with yum/apt or from the admin panel
-`dv-processing` would be updated without `dv-signer` and would not start. Upgrade only with the script: it installs `dv-signer` and makes a backup first, and updates `dv-processing` after that.
+::: warning 不要通过 yum/apt 或管理面板将 dv-processing 升级到 0.10
+这样 `dv-processing` 会在没有 `dv-signer` 的情况下被升级，并且无法启动。请只使用脚本升级：它会先安装 `dv-signer` 并做备份，然后再升级 `dv-processing`。
 
-The script is needed only for the move to 0.10. Later versions of `dv-processing` and `dv-merchant` are updated as usual, from the admin panel (see [Later updates](#later-updates)).
+脚本只在升级到 0.10 时需要。之后的 `dv-processing` 和 `dv-merchant` 版本照常通过管理面板更新（参见[后续更新](#later-updates)）。
 :::
 
-## Before the upgrade
+## 升级之前
 
-- Make sure `dv-processing` is installed on this server: the files `/home/dv/processing/dv-processing` and `/home/dv/processing/config.yaml` exist. Without them the script starts a **new installation**, not an upgrade.
-- Prepare a safe place for the `dv-signer` master password. It is not stored anywhere and can not be recovered.
-- Withdrawals wait while the keys are moved into `dv-signer`. Choose a time of low load.
+- 确认 `dv-processing` 安装在这台服务器上：文件 `/home/dv/processing/dv-processing` 和 `/home/dv/processing/config.yaml` 存在。如果没有这些文件，脚本会开始**全新安装**，而不是升级。
+- 为 `dv-signer` 主密码准备一个安全的保存位置。主密码不保存在任何地方，也无法找回。
+- 在密钥迁移到 `dv-signer` 的过程中，提现会等待。请选择负载较低的时间。
 
-## Upgrade
+## 升级
 
-On the `dv-processing` server run:
+在 `dv-processing` 服务器上运行：
 
 ```bash
 sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 ```
 
-If `dv-signer` is to run on a separate server, install it there first (see [dv-signer on a separate server](./installation.md#dv-signer-on-a-separate-server)), then run the printed command with `DV_SIGNER_JOIN=<code>` on the `dv-processing` server.
+如果 `dv-signer` 要运行在单独的服务器上，请先在那台服务器上安装它（参见[在单独的服务器上运行 dv-signer](./installation.md#separate-signer)），然后在 `dv-processing` 服务器上运行输出的带有 `DV_SIGNER_JOIN=<连接码>` 的命令。
 
-The script shows the plan and asks `Continue? [y/N]`. Nothing is changed before you answer. Then it:
+脚本会显示计划并询问 `Continue? [y/N]`。在您回答之前不会做任何更改。之后脚本会：
 
-1. installs `dv-signer` and asks you to create the master password. Until `dv-signer` is ready, `dv-processing` keeps working as before;
-2. stops `dv-processing` and saves a backup of its database, config and binary to `/root/dv-upgrade-<date>`;
-3. updates `dv-processing` and connects it to `dv-signer`;
-4. waits until the keys of all owners are moved into `dv-signer`. Nothing is deleted in `dv-processing`;
-5. updates `dv-merchant` and `dv-updater`;
-6. makes a backup of `dv-signer`.
+1. 安装 `dv-signer` 并要求创建主密码。在 `dv-signer` 就绪之前，`dv-processing` 照常工作；
+2. 停止 `dv-processing`，并把其数据库、配置和可执行文件备份到 `/root/dv-upgrade-<日期>`；
+3. 升级 `dv-processing` 并将其连接到 `dv-signer`；
+4. 等待所有所有者的密钥迁移到 `dv-signer`。`dv-processing` 中的数据不会被删除；
+5. 升级 `dv-merchant` 和 `dv-updater`；
+6. 备份 `dv-signer`。
 
-The configs of `dv-processing` and `dv-merchant` are not overwritten. Only the `signer:` section is added to `/home/dv/processing/config.yaml`.
+`dv-processing` 和 `dv-merchant` 的配置不会被覆盖。`/home/dv/processing/config.yaml` 中只会添加 `signer:` 部分。
 
-If something goes wrong, fix the cause and run the script again: it continues where it stopped.
+如果出现问题，请排除原因后再次运行脚本：它会从中断的地方继续。
 
-## After the upgrade
+## 升级之后
 
-The script prints these steps at the end. They are also saved to `/root/dv-upgrade-<date>/README.txt`.
+脚本会在最后输出这些步骤，它们也会保存在 `/root/dv-upgrade-<日期>/README.txt` 中。
 
-### 1. Check the merchant
+### 1. 检查商户
 
-In the admin panel check that:
+在管理面板中检查：
 
-- the balances and wallets of the stores are the same as before the upgrade;
-- a new wallet is issued to a customer;
-- a payment to it is credited;
-- a transfer (withdrawal) goes through.
+- 各商店的余额和钱包与升级前相同；
+- 可以为客户发放新钱包；
+- 向该钱包的付款能够入账；
+- 提现（转账）能够完成。
 
-### 2. Wipe the secrets in dv-processing
+### 2. 清除 dv-processing 中的密钥信息
 
-The mnemonics, passphrases and 2FA secrets of the owners are in `dv-signer` now, but copies are left in the `dv-processing` database. Wipe them. `dv-signer` must be running and unlocked (`sudo dv-signer admin status`).
+所有者的助记词、密码短语和 2FA 密钥现在保存在 `dv-signer` 中，但 `dv-processing` 数据库中仍留有副本。请清除它们。`dv-signer` 必须正在运行并已解锁（`sudo dv-signer admin status`）。
 
-First the check. It changes nothing; every owner must be `ok`:
+先进行检查。检查不会更改任何内容；每个所有者都必须是 `ok`：
 
 ```bash
 sudo -u dv sh -c 'cd /home/dv/processing && ./dv-processing signer wipe-secrets -c config.yaml'
 ```
 
-Then wipe:
+然后清除：
 
 ```bash
 sudo -u dv sh -c 'cd /home/dv/processing && ./dv-processing signer wipe-secrets -c config.yaml --confirm'
 ```
 
-::: danger Wiping can not be undone
-Afterwards the mnemonics are only in `dv-signer` and its backups, which open only with the master password. Before wiping make sure a `dv-signer` backup exists (`/var/lib/dv-signer/backup`) and the master password is written down.
+::: danger 清除无法撤销
+清除后，助记词只存在于 `dv-signer` 及其备份中，而它们只能用主密码打开。清除前请确认 `dv-signer` 的备份存在（`/var/lib/dv-signer/backup`），并且主密码已记录下来。
 :::
 
-Owners that fail the check are not wiped and stay as they are.
+未通过检查的所有者不会被清除，保持原样。
 
-### 3. Delete the upgrade backup
+### 3. 删除升级备份
 
-`/root/dv-upgrade-<date>` holds the mnemonics of all owners **in the clear**. When everything is checked, delete it:
+`/root/dv-upgrade-<日期>` 中以**明文**形式保存着所有所有者的助记词。全部检查完毕后，请删除它：
 
 ```bash
-sudo rm -rf /root/dv-upgrade-<date>
+sudo rm -rf /root/dv-upgrade-<日期>
 ```
 
-Until it is deleted, root sees a reminder at every login. Once all `/root/dv-upgrade-*` folders are deleted, the reminder removes itself.
+在删除之前，root 每次登录都会看到提醒。所有 `/root/dv-upgrade-*` 文件夹删除后，提醒会自行移除。
 
-## Later updates
+## 后续更新 {#later-updates}
 
-After the move to 0.10, `dv-processing` and `dv-merchant` are updated from the admin panel as before. The connection to `dv-signer` is kept by the update.
+升级到 0.10 之后，`dv-processing` 和 `dv-merchant` 仍像以前一样通过管理面板更新。更新时与 `dv-signer` 的连接保持不变。
 
-`dv-signer` is not updated from the admin panel. Update it with the package manager on the `dv-signer` server:
+`dv-signer` 不通过管理面板更新。请在 `dv-signer` 服务器上使用包管理器更新：
 
 ```bash
 sudo yum install dv-signer      # CentOS / RHEL
 sudo apt install dv-signer      # Debian / Ubuntu
 ```
 
-The update restarts `dv-signer` and locks the vault. Unlock it right after the update, otherwise withdrawals wait:
+更新会重启 `dv-signer` 并锁定保管库。更新后请立即解锁，否则提现会等待：
 
 ```bash
 sudo dv-signer admin unlock

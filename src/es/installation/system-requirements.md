@@ -16,6 +16,7 @@ Versiones del sistema operativo compatibles:
 - Ubuntu 22.04, 24.04
 - Puertos no utilizados: 80, 8080, 9000 (pueden ser modificados por el archivo de configuración)
 - Puerto 80 abierto
+- Para `dv-signer` en un servidor separado: puerto 9443, abierto solo para el servidor de `dv-processing`
 
 ## Requisitos de software
 
