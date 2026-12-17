@@ -24,10 +24,10 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 
 키는 `dv-processing`만 연결하는 별도 서버에 보관할 수 있습니다.
 
-1. `dv-signer`용 서버에서 아래 명령을 실행하세요. `DV_SIGNER_HOST`에는 `dv-processing`이 연결할 주소를 지정합니다. 기본값은 서버의 첫 번째 IP입니다.
+1. `dv-signer`용 서버에서 아래 명령을 실행하세요. `dv-processing`은 서버의 첫 번째 IP로 연결합니다. 다른 주소(예: DNS 이름)를 쓰려면 `bash -c` 앞에 `DV_SIGNER_HOST=<호스트>`를 추가하세요.
 
    ```bash
-   sudo DV_SIGNER_ONLY=1 DV_SIGNER_HOST=signer.example.com bash -c "$(curl -fsSL https://dv.net/install.sh)"
+   sudo DV_SIGNER_ONLY=1 bash -c "$(curl -fsSL https://dv.net/install.sh)"
    ```
 
    스크립트는 `dv-signer`를 설치하고 마스터 비밀번호를 묻고, 일회용 연결 코드(`dvs1-…`)가 포함된 두 번째 서버용 명령을 출력합니다. 코드는 2시간 동안 유효합니다.

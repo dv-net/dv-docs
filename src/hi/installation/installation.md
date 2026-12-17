@@ -24,10 +24,10 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 
 कुंजियाँ एक अलग सर्वर पर रखी जा सकती हैं, जिससे केवल `dv-processing` जुड़ता है।
 
-1. `dv-signer` वाले सर्वर पर नीचे दी गई कमांड चलाएँ। `DV_SIGNER_HOST` में वह पता दें जिससे `dv-processing` जुड़ेगा; डिफ़ॉल्ट रूप से सर्वर का पहला IP लिया जाता है।
+1. `dv-signer` वाले सर्वर पर नीचे दी गई कमांड चलाएँ। `dv-processing` सर्वर के पहले IP से इससे जुड़ेगा। किसी अन्य पते (उदाहरण के लिए, DNS नाम) के लिए `bash -c` से पहले `DV_SIGNER_HOST=<होस्ट>` जोड़ें।
 
    ```bash
-   sudo DV_SIGNER_ONLY=1 DV_SIGNER_HOST=signer.example.com bash -c "$(curl -fsSL https://dv.net/install.sh)"
+   sudo DV_SIGNER_ONLY=1 bash -c "$(curl -fsSL https://dv.net/install.sh)"
    ```
 
    स्क्रिप्ट `dv-signer` स्थापित करती है, मास्टर पासवर्ड पूछती है और दूसरे सर्वर के लिए एक बार उपयोग होने वाले कनेक्शन कोड (`dvs1-…`) के साथ कमांड प्रिंट करती है। कोड 2 घंटे तक मान्य रहता है।

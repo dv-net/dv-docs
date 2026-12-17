@@ -24,10 +24,10 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 
 Ключи можно держать на отдельном сервере, к которому подключается только `dv-processing`.
 
-1. На сервере для `dv-signer` выполните команду ниже. В `DV_SIGNER_HOST` укажите адрес, по которому к нему будет подключаться `dv-processing`. По умолчанию берётся первый IP сервера.
+1. На сервере для `dv-signer` выполните команду ниже. `dv-processing` будет подключаться к нему по первому IP сервера. Если нужен другой адрес (например, DNS-имя), добавьте перед `bash -c` переменную `DV_SIGNER_HOST=<адрес>`.
 
    ```bash
-   sudo DV_SIGNER_ONLY=1 DV_SIGNER_HOST=signer.example.com bash -c "$(curl -fsSL https://dv.net/install.sh)"
+   sudo DV_SIGNER_ONLY=1 bash -c "$(curl -fsSL https://dv.net/install.sh)"
    ```
 
    Скрипт установит `dv-signer`, спросит мастер-пароль и напечатает команду для второго сервера с одноразовым кодом подключения (`dvs1-…`). Код действует 2 часа.

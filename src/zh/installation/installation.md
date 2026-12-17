@@ -24,10 +24,10 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 
 密钥可以保存在单独的服务器上，只有 `dv-processing` 连接到它。
 
-1. 在 `dv-signer` 服务器上运行下面的命令。在 `DV_SIGNER_HOST` 中填写 `dv-processing` 用来连接它的地址；默认使用服务器的第一个 IP。
+1. 在 `dv-signer` 服务器上运行下面的命令。`dv-processing` 将通过服务器的第一个 IP 连接到它。如需使用其他地址（例如 DNS 名称），请在 `bash -c` 之前添加 `DV_SIGNER_HOST=<主机>`。
 
    ```bash
-   sudo DV_SIGNER_ONLY=1 DV_SIGNER_HOST=signer.example.com bash -c "$(curl -fsSL https://dv.net/install.sh)"
+   sudo DV_SIGNER_ONLY=1 bash -c "$(curl -fsSL https://dv.net/install.sh)"
    ```
 
    脚本会安装 `dv-signer`，询问主密码，并输出用于第二台服务器的命令，其中包含一次性连接码（`dvs1-…`）。连接码有效期为 2 小时。

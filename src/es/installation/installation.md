@@ -24,10 +24,10 @@ Si hay un firewall activo, abra los puertos 80 y 443.
 
 Las claves pueden estar en un servidor separado al que solo se conecta `dv-processing`.
 
-1. En el servidor de `dv-signer` ejecute el comando de abajo. En `DV_SIGNER_HOST` indique la dirección a la que se conectará `dv-processing`; por defecto se usa la primera IP del servidor.
+1. En el servidor de `dv-signer` ejecute el comando de abajo. `dv-processing` se conectará a él por la primera IP del servidor. Para otra dirección (por ejemplo, un nombre DNS) añada `DV_SIGNER_HOST=<host>` antes de `bash -c`.
 
    ```bash
-   sudo DV_SIGNER_ONLY=1 DV_SIGNER_HOST=signer.example.com bash -c "$(curl -fsSL https://dv.net/install.sh)"
+   sudo DV_SIGNER_ONLY=1 bash -c "$(curl -fsSL https://dv.net/install.sh)"
    ```
 
    El script instala `dv-signer`, pide la contraseña maestra e imprime el comando para el segundo servidor con un código de conexión de un solo uso (`dvs1-…`). El código es válido durante 2 horas.

@@ -24,10 +24,10 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 
 يمكن حفظ المفاتيح على خادم منفصل لا يتصل به إلا `dv-processing`.
 
-1. على خادم `dv-signer` نفّذ الأمر أدناه. في `DV_SIGNER_HOST` حدّد العنوان الذي سيتصل عبره `dv-processing`؛ الافتراضي هو أول عنوان IP للخادم.
+1. على خادم `dv-signer` نفّذ الأمر أدناه. سيتصل به `dv-processing` عبر أول عنوان IP للخادم. لاستخدام عنوان آخر (مثل اسم DNS) أضف `DV_SIGNER_HOST=<المضيف>` قبل `bash -c`.
 
    ```bash
-   sudo DV_SIGNER_ONLY=1 DV_SIGNER_HOST=signer.example.com bash -c "$(curl -fsSL https://dv.net/install.sh)"
+   sudo DV_SIGNER_ONLY=1 bash -c "$(curl -fsSL https://dv.net/install.sh)"
    ```
 
    يثبّت البرنامج النصي `dv-signer`، ويطلب كلمة المرور الرئيسية، ويطبع الأمر الخاص بالخادم الثاني مع رمز اتصال لمرة واحدة (`dvs1-…`). الرمز صالح لمدة ساعتين.
