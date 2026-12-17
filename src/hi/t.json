@@ -95,6 +95,7 @@
   "Cloud vs on-premises": "क्लाउड बनाम ऑन-प्रिमाइसेस",
   "Description": "विवरण",
   "Installation with docker": "डोकर के साथ स्थापना",
+  "Upgrade to dv-signer": "dv-signer में अपग्रेड",
   "TRON processing settings": "TRON प्रोसेसिंग सेटिंग्स",
     "TRON network overview": "TRON नेटवर्क - ओवरव्यू",
     "Wrong network deposit": "गलत नेटवर्क में जमा",

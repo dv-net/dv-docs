@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- feat: document the installation with dv-signer (one server or a separate signer server, master password, unlock, backups) and the upgrade to dv-signer (steps, checks after it, `wipe-secrets`, deleting the backup); the upgrade page is in English for ar, de, es, hi, ko, zh
+
 ## [0.0.23] - 2026-11-20
 
 - feat: document external refunds, dirty wallet addresses, and store-wide currency rates

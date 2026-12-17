@@ -16,6 +16,7 @@ Supported operating system versions:
 - Ubuntu 22.04, 24.04
 - Unused ports 80, 8080, 9000 (can be overridden by the configuration file)
 - Open port 80
+- For `dv-signer` on a separate server: port 9443, open only for the `dv-processing` server
 
 ## Software requirements
 

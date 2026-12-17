@@ -95,6 +95,7 @@
   "Cloud vs on-premises": "السحابة مقابل المحلية",
   "Description": "وصف",
   "Installation with docker": "التثبيت مع عامل ميناء",
+  "Upgrade to dv-signer": "الترقية إلى dv-signer",
   "TRON processing settings": "إعدادات معالجة TRON",
     "TRON network overview": "نظرة عامة على شبكة TRON",
     "Wrong network deposit": "إيداع على شبكة غير مدعومة",
