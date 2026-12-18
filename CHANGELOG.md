@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- feat: document the installation with dv-signer (one server or a separate signer server, master password, unlock, backups) and the upgrade to dv-signer (steps, checks after it, `wipe-secrets`, deleting the backup, later updates, payouts from the processing wallet with `policy.external.processing_payout`), update the modules page with dv-signer; all locales
+
 ## [0.0.23] - 2026-11-20
 
 - feat: document external refunds, dirty wallet addresses, and store-wide currency rates

@@ -95,6 +95,7 @@
   "Cloud vs on-premises": "云与本地部署",
   "Description": "描述",
   "Installation with docker": "使用docker安装",
+  "Upgrade to dv-signer": "升级到 dv-signer",
   "TRON processing settings": "TRON 处理设置",
     "TRON network overview": "TRON 网络概览",
     "Wrong network deposit": "错误网络的入账",
