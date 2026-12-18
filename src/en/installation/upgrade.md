@@ -56,6 +56,8 @@ In the admin panel check that:
 - a payment to it is credited;
 - a transfer (withdrawal) goes through.
 
+If you make payouts from the processing wallet, enable them in the `dv-signer` config: see [Payouts from the processing wallet](./installation.md#processing-payout).
+
 ### 2. Wipe the secrets in dv-processing
 
 The mnemonics, passphrases and 2FA secrets of the owners are in `dv-signer` now, but copies are left in the `dv-processing` database. Wipe them. `dv-signer` must be running and unlocked (`sudo dv-signer admin status`).

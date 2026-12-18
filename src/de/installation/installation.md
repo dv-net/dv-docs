@@ -115,6 +115,34 @@ sudo dv-signer admin backup
 
 Die Sicherung ist mit dem Master-Passwort verschlüsselt und wird in `/var/lib/dv-signer/backup` gespeichert. Kopieren Sie die Sicherungen regelmäßig auf einen anderen Server oder Datenträger.
 
+## Auszahlungen vom Processing-Wallet {#processing-payout}
+
+Standardmäßig signiert `dv-signer` keine Überweisungen vom Processing-Wallet an beliebige Adressen: solche Auszahlungen lassen sich nicht mit einem 2FA-Code bestätigen und werden daher abgelehnt. Wenn Sie Auszahlungen vom Processing-Wallet vornehmen, erlauben Sie sie in der Konfiguration von `dv-signer` auf dessen Server.
+
+::: warning Auszahlungen ohne 2FA-Code
+Mit dieser Einstellung signiert `dv-signer` jede Überweisung vom Processing-Wallet ohne 2FA-Code. Wird der `dv-processing`-Server kompromittiert, kann ein Angreifer alles vom Processing-Wallet abziehen. Hot- und Cold-Wallets sind davon nicht betroffen. Halten Sie auf dem Processing-Wallet nur den Betrag, der für Auszahlungen nötig ist.
+:::
+
+Fügen Sie in `/etc/dv-signer/config.yaml` den Abschnitt `policy` hinzu, prüfen Sie die Konfiguration und starten Sie `dv-signer` neu. Nach dem Neustart ist der Tresor gesperrt, entsperren Sie ihn:
+
+```bash
+sudo nano /etc/dv-signer/config.yaml
+```
+
+```yaml
+policy:
+  external:
+    processing_payout: true
+```
+
+```bash
+sudo dv-signer config validate -c /etc/dv-signer/config.yaml
+sudo systemctl restart dv-signer
+sudo dv-signer admin unlock
+```
+
+Dieselbe Einstellung erlaubt auch, externe Tron-Adressen vom Processing-Wallet zu aktivieren. Eigene Wallets werden auch ohne sie aktiviert.
+
 ## Parameter des Skripts
 
 Die Parameter werden als Umgebungsvariablen vor `bash -c` angegeben:

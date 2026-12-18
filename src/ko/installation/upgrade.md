@@ -56,6 +56,8 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 - 그 지갑으로의 결제가 입금 처리되는지;
 - 출금(이체)이 완료되는지.
 
+처리 지갑에서 지급을 한다면 `dv-signer` 구성에서 이를 켜세요: [처리 지갑에서의 지급](./installation.md#processing-payout) 참조.
+
 ### 2. dv-processing의 비밀 정보 삭제
 
 소유자의 니모닉, 패스프레이즈, 2FA 비밀은 이제 `dv-signer`에 있지만 `dv-processing` 데이터베이스에 사본이 남아 있습니다. 이를 삭제하세요. `dv-signer`는 실행 중이고 잠금 해제되어 있어야 합니다(`sudo dv-signer admin status`).

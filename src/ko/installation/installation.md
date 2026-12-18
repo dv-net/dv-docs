@@ -115,6 +115,34 @@ sudo dv-signer admin backup
 
 백업은 마스터 비밀번호로 암호화되어 `/var/lib/dv-signer/backup`에 저장됩니다. 백업을 정기적으로 다른 서버나 저장 매체로 복사하세요.
 
+## 처리 지갑에서의 지급 {#processing-payout}
+
+기본적으로 `dv-signer`는 처리 지갑에서 임의 주소로의 이체에 서명하지 않습니다. 이러한 지급은 2FA 코드로 승인할 수 없으므로 거부됩니다. 처리 지갑에서 지급을 한다면 `dv-signer` 서버의 구성에서 이를 허용하세요.
+
+::: warning 2FA 코드 없는 지급
+이 설정을 켜면 `dv-signer`는 처리 지갑에서 나가는 모든 이체에 2FA 코드 없이 서명합니다. `dv-processing` 서버가 침해되면 공격자가 처리 지갑에 있는 모든 자금을 빼낼 수 있습니다. 핫 지갑과 콜드 지갑은 영향을 받지 않습니다. 처리 지갑에는 지급에 필요한 금액만 보관하세요.
+:::
+
+`/etc/dv-signer/config.yaml`에 `policy` 섹션을 추가하고 구성을 확인한 뒤 `dv-signer`를 다시 시작하세요. 다시 시작하면 보관소가 잠기므로 잠금 해제하세요:
+
+```bash
+sudo nano /etc/dv-signer/config.yaml
+```
+
+```yaml
+policy:
+  external:
+    processing_payout: true
+```
+
+```bash
+sudo dv-signer config validate -c /etc/dv-signer/config.yaml
+sudo systemctl restart dv-signer
+sudo dv-signer admin unlock
+```
+
+같은 설정으로 처리 지갑에서 외부 Tron 주소를 활성화하는 것도 허용됩니다. 자신의 지갑은 이 설정 없이도 활성화됩니다.
+
 ## 스크립트 매개변수
 
 매개변수는 `bash -c` 앞에 환경 변수로 지정합니다:

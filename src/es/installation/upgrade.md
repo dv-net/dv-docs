@@ -56,6 +56,8 @@ En el panel de administración compruebe que:
 - se acredita un pago a esa wallet;
 - un retiro (transferencia) se completa.
 
+Si hace pagos desde la wallet de procesamiento, actívelos en la configuración de `dv-signer`: ver [Pagos desde la wallet de procesamiento](./installation.md#processing-payout).
+
 ### 2. Borre los secretos en dv-processing
 
 Las frases mnemónicas, contraseñas y secretos 2FA de los propietarios están ahora en `dv-signer`, pero quedan copias en la base de datos de `dv-processing`. Bórrelas. `dv-signer` debe estar en marcha y desbloqueado (`sudo dv-signer admin status`).

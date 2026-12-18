@@ -115,6 +115,34 @@ sudo dv-signer admin backup
 
 La copia está cifrada con la contraseña maestra y se guarda en `/var/lib/dv-signer/backup`. Copie regularmente las copias a otro servidor o soporte.
 
+## Pagos desde la wallet de procesamiento {#processing-payout}
+
+Por defecto `dv-signer` no firma transferencias desde la wallet de procesamiento a direcciones arbitrarias: esos pagos no se pueden confirmar con un código 2FA, así que se rechazan. Si hace pagos desde la wallet de procesamiento, permítalos en la configuración de `dv-signer` en su servidor.
+
+::: warning Pagos sin código 2FA
+Con esta opción `dv-signer` firma cualquier transferencia desde la wallet de procesamiento sin código 2FA. Si el servidor de `dv-processing` se ve comprometido, un atacante puede sacar todo lo que hay en la wallet de procesamiento. Las wallets calientes y frías no se ven afectadas. Mantenga en la wallet de procesamiento solo la cantidad necesaria para los pagos.
+:::
+
+Añada la sección `policy` a `/etc/dv-signer/config.yaml`, compruebe la configuración y reinicie `dv-signer`. Tras el reinicio la bóveda queda bloqueada; desbloquéela:
+
+```bash
+sudo nano /etc/dv-signer/config.yaml
+```
+
+```yaml
+policy:
+  external:
+    processing_payout: true
+```
+
+```bash
+sudo dv-signer config validate -c /etc/dv-signer/config.yaml
+sudo systemctl restart dv-signer
+sudo dv-signer admin unlock
+```
+
+La misma opción permite activar direcciones Tron externas desde la wallet de procesamiento. Las wallets propias se activan también sin ella.
+
 ## Parámetros del script
 
 Los parámetros se indican como variables de entorno antes de `bash -c`:

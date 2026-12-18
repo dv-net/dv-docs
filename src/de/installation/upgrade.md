@@ -56,6 +56,8 @@ Prüfen Sie im Admin-Panel, dass:
 - eine Zahlung darauf gutgeschrieben wird;
 - eine Auszahlung (Transfer) durchgeht.
 
+Wenn Sie Auszahlungen vom Processing-Wallet vornehmen, aktivieren Sie sie in der Konfiguration von `dv-signer`: siehe [Auszahlungen vom Processing-Wallet](./installation.md#processing-payout).
+
 ### 2. Löschen Sie die Geheimnisse in dv-processing
 
 Die Mnemonics, Passphrasen und 2FA-Geheimnisse der Eigentümer liegen jetzt in `dv-signer`, aber Kopien sind in der Datenbank von `dv-processing` geblieben. Löschen Sie sie. `dv-signer` muss laufen und entsperrt sein (`sudo dv-signer admin status`).

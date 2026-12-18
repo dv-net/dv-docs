@@ -56,6 +56,8 @@ sudo bash -c "$(curl -fsSL https://dv.net/install.sh)"
 - 向该钱包的付款能够入账；
 - 提现（转账）能够完成。
 
+如果您需要从处理钱包付款，请在 `dv-signer` 配置中启用：参见[从处理钱包付款](./installation.md#processing-payout)。
+
 ### 2. 清除 dv-processing 中的密钥信息
 
 所有者的助记词、密码短语和 2FA 密钥现在保存在 `dv-signer` 中，但 `dv-processing` 数据库中仍留有副本。请清除它们。`dv-signer` 必须正在运行并已解锁（`sudo dv-signer admin status`）。

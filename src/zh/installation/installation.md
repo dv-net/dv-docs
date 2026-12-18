@@ -115,6 +115,34 @@ sudo dv-signer admin backup
 
 备份由主密码加密，保存在 `/var/lib/dv-signer/backup`。请定期把备份复制到其他服务器或存储介质。
 
+## 从处理钱包付款 {#processing-payout}
+
+默认情况下，`dv-signer` 不会签署从处理钱包到任意地址的转账：这类付款无法用 2FA 验证码确认，因此会被拒绝。如果您需要从处理钱包付款，请在 `dv-signer` 服务器上的配置中允许它们。
+
+::: warning 无需 2FA 验证码的付款
+启用此设置后，`dv-signer` 会在没有 2FA 验证码的情况下签署从处理钱包发出的任何转账。如果 `dv-processing` 服务器被入侵，攻击者可以转走处理钱包中的全部资金。热钱包和冷钱包不受影响。处理钱包中只保留付款所需的金额。
+:::
+
+在 `/etc/dv-signer/config.yaml` 中添加 `policy` 部分，检查配置并重启 `dv-signer`。重启后保管库处于锁定状态，请解锁：
+
+```bash
+sudo nano /etc/dv-signer/config.yaml
+```
+
+```yaml
+policy:
+  external:
+    processing_payout: true
+```
+
+```bash
+sudo dv-signer config validate -c /etc/dv-signer/config.yaml
+sudo systemctl restart dv-signer
+sudo dv-signer admin unlock
+```
+
+同一设置也允许从处理钱包激活外部 Tron 地址。自己的钱包不需要此设置也能激活。
+
 ## 脚本参数
 
 参数以环境变量的形式写在 `bash -c` 之前：
