@@ -99,7 +99,6 @@
   "TRON processing settings": "إعدادات معالجة TRON",
     "TRON network overview": "نظرة عامة على شبكة TRON",
     "Wrong network deposit": "إيداع على شبكة غير مدعومة",
-    "Export private keys": "تصدير المفاتيح الخاصة",
     "Seed phrase: export, import, and address lookup": "عبارة الاسترداد: التصدير والاستيراد والعثور على العناوين",
     "Import keys into a crypto wallet": "استيراد المفاتيح إلى محفظة مشفرة",
   "jsonTitles": {

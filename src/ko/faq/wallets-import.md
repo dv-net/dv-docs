@@ -1,6 +1,6 @@
 # 암호화폐 지갑으로 키 가져오기
 
-DV.net에서 개인 키 또는 시드 구문을 받은 뒤에는 제3자 지갑으로 자금에 접근합니다. MetaMask와 OKX Wallet을 설명합니다.
+개인 키 또는 시드 구문을 이미 받은 뒤에는 제3자 지갑으로 자금에 접근합니다. MetaMask와 OKX Wallet을 설명합니다.
 
 ## 어떤 지갑을 쓸까
 
@@ -37,7 +37,7 @@ EVM만 쓰면 둘 중 아무거나. BTC/BCH는 OKX Wallet.
 > ⚠️ 시드 가져오기는 현재 MetaMask 지갑을 바꿉니다. 기존 지갑이 있으면 시드를 먼저 백업하세요.
 
 1. **Import an existing wallet**
-2. 12 또는 24단어 순서대로
+2. 12 또는 24단어 순서대로. BIP39 passphrase가 표시되었다면 함께 입력
 3. 비밀번호 후 설정 완료
 
 첫 주소는 자동; 다음은 **Add account**로 추가.
@@ -81,7 +81,7 @@ EVM만 쓰면 둘 중 아무거나. BTC/BCH는 OKX Wallet.
 ### 시드 구문 가져오기
 
 1. **Import wallet → Seed phrase**
-2. 12 또는 24단어
+2. 12 또는 24단어. BIP39 passphrase가 표시되었다면 함께 입력
 3. 필요 시 아래 표의 파생 경로
 4. 비밀번호
 

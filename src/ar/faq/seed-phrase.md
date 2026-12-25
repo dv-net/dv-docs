@@ -6,10 +6,17 @@
 
 ## تصدير عبارة الاسترداد
 
-1. **Transfers → Hot Wallets**
-2. **Download seed phrases** أعلى اليمين
-3. المصادقة الثنائية
-4. احفظ الملف بأمان
+لوحة التحكم لا تنزّل عبارة الاسترداد. تُحفظ العبارة في `dv-signer` وتُعرض فقط على الخادم الذي ثُبّت عليه `dv-signer`.
+
+1. اتصل بخادم `dv-signer`. إذا كان على نفس خادم التاجر، استخدم ذلك الخادم.
+2. إذا كانت الخزنة مقفلة: `sudo dv-signer admin unlock`
+3. قائمة المفاتيح: `sudo dv-signer admin list-keys`. معرّف المفتاح في عمود **KEY ID**.
+4. عرض العبارة: `sudo dv-signer admin export-mnemonic <key_id>`.
+   - يطلب الأمر كلمة المرور الرئيسية مرة أخرى.
+   - تُطبع العبارة فقط في الطرفية (`/dev/tty`)، وليس إلى stdout ولا إلى ملف. شغّله دون إعادة توجيه المخرجات.
+   - العرض مرة أخرى على هذا signer يكون افتراضيًا بعد 10 دقائق (`vault.export_interval` / `DV_SIGNER_VAULT_EXPORT_INTERVAL`).
+   - بعد التدوين اضغط Enter: تُمسح الشاشة وscrollback. tmux/screen لا يمسحان scrollback الخاص بهما.
+   - إذا عرض الأمر BIP39 passphrase، احفظها مع العبارة.
 
 > يُفضّل الورق أو جهاز دون اتصال.
 
@@ -21,7 +28,7 @@
 
 1. ثبّت [MetaMask](https://metamask.io)
 2. **Import an existing wallet**
-3. أدخل العبارة (12 أو 24 كلمة) بالترتيب
+3. أدخل العبارة (12 أو 24 كلمة) بالترتيب. إذا عُرضت BIP39 passphrase فأدخلها أيضًا
 4. عيّن كلمة مرور وأكمل
 5. اختر الشبكة من الأعلى
 
@@ -31,13 +38,13 @@
 
 1. ثبّت [OKX Wallet](https://www.okx.com/web3)
 2. **Import wallet → Seed phrase**
-3. العبارة بالترتيب
+3. العبارة بالترتيب. إذا عُرضت BIP39 passphrase فأدخلها أيضًا
 4. كلمة المرور
 5. اختر الشبكة أو العملة
 
 > يدعم EVM وBitcoin وBitcoin Cash وغيرها.
 
-## إيجاد عناوين الإيداع من العبارة
+## إيجاد عناوين الإيداع من العبارة {#deposit-addresses}
 
 DV.net يستخدم مسارات اشتقاق قياسية.
 
@@ -66,7 +73,7 @@ DV.net يستخدم مسارات اشتقاق قياسية.
 
 1. افتح الموقع واحفظ الصفحة (Ctrl+S / Cmd+S)
 2. بدون إنترنت افتح الملف المحفوظ
-3. في **BIP39 Mnemonic** أدخل العبارة
+3. في **BIP39 Mnemonic** أدخل العبارة. إذا عُرضت BIP39 passphrase فأدخلها أيضًا
 4. في **Coin** اختر `ETH — Ethereum` لجميع EVM، أو `BTC` أو `BCH`
 5. في **Derivation Path** اختر **BIP44** أو **BIP84** لـ SegWit
 6. جدول **Derived Addresses**

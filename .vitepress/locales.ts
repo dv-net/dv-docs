@@ -109,7 +109,6 @@ regions.forEach((region: RegionsType) => {
       collapsed: false,
       items: [
         { text: tHandler(region.slug, "Wrong network deposit"), link: `/${region.slug}/faq/wrong-network-deposit.md` },
-        { text: tHandler(region.slug, "Export private keys"), link: `/${region.slug}/faq/export-keys.md` },
         { text: tHandler(region.slug, "Seed phrase: export, import, and address lookup"), link: `/${region.slug}/faq/seed-phrase.md` },
         { text: tHandler(region.slug, "Import keys into a crypto wallet"), link: `/${region.slug}/faq/wallets-import.md` },
       ],

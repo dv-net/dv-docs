@@ -1,6 +1,6 @@
 # Import in eine Krypto-Wallet
 
-Nach dem Download eines Private Keys oder einer Seed-Phrase aus DV.net brauchen Sie eine Wallet eines Drittanbieters. Hier: MetaMask und OKX Wallet.
+Wenn Private Key oder Seed-Phrase bereits vorliegen, brauchen Sie eine Wallet eines Drittanbieters. Hier: MetaMask und OKX Wallet.
 
 ## Welche Wallet?
 
@@ -37,7 +37,7 @@ Nur von der offiziellen Website installieren.
 > ⚠️ Ersetzt das aktuelle MetaMask-Wallet. Vorher andere Seed-Phrase sichern.
 
 1. **Import an existing wallet**
-2. 12 oder 24 Wörter in Reihenfolge
+2. 12 oder 24 Wörter in Reihenfolge. Wurde eine BIP39-Passphrase angezeigt, diese ebenfalls eingeben
 3. Passwort setzen
 
 Erste Adresse automatisch; weitere mit **Add account**.
@@ -81,7 +81,7 @@ Danach Netzwerk oben wählen.
 ### Seed-Phrase importieren
 
 1. **Import wallet → Seed phrase**
-2. 12 oder 24 Wörter
+2. 12 oder 24 Wörter. Wurde eine BIP39-Passphrase angezeigt, diese ebenfalls eingeben
 3. Ggf. Ableitungspfad (siehe Tabelle)
 4. Passwort setzen
 

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.0.25] - 2026-12-25
+
+- docs: the seed phrase is no longer described as a download from the merchant panel; it is shown with `dv-signer admin export-mnemonic` on the signer host. The private-key export FAQ is removed: an address private key is derived from that seed [DNS-567]
+
+## [0.0.24] - 2026-12-18
+
 - feat: document the installation with dv-signer (one server or a separate signer server, master password, unlock, backups) and the upgrade to dv-signer (steps, checks after it, `wipe-secrets`, deleting the backup, later updates, payouts from the processing wallet with `policy.external.processing_payout`), update the modules page with dv-signer; all locales
 
 ## [0.0.23] - 2026-11-20

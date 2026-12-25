@@ -34,7 +34,7 @@ Block-Explorer: [ChainApi](https://chainapi.org/).
 
 Sie benötigen ein **Geheimnis**, um die Adresse zu steuern, auf die im anderen Netzwerk eingezahlt wurde: den **Private Key** dieser Adresse oder die **Seed-Phrase** Ihres Händlers.
 
-- Arbeiten Sie mit **einer Adresse**, reicht meist der **Private Key**. Siehe [Privatschlüssel exportieren](./export-keys.md).
+- Arbeiten Sie mit **einer Adresse**, reicht meist der **Private Key**. Zeigen Sie die Seed-Phrase an und leiten Sie den Schlüssel dieser Adresse ab: [Seed-Phrase: Export, Import und Adresssuche](./seed-phrase.md).
 - Möchten Sie Zugriff über **alle Adressen** und ggf. die richtige per Index finden, nutzen Sie die **Seed-Phrase**. Siehe [Seed-Phrase: Export, Import und Adresssuche](./seed-phrase.md).
 
 > ⚠️ **Private Key und Seed-Phrase gewähren vollen Zugriff auf die Mittel.** Geben Sie sie niemals weiter und lagern Sie sie nicht an unsicheren Orten.
@@ -43,8 +43,8 @@ Sie benötigen ein **Geheimnis**, um die Adresse zu steuern, auf die im anderen 
 
 Importieren Sie in eine Drittanbieter-Wallet, was Sie im vorigen Schritt erhalten haben:
 
-- **Private Key** exportiert — Private Key importieren
-- **Seed-Phrase** exportiert — Seed-Phrase importieren
+- **Private Key** erhalten — Private Key importieren
+- **Seed-Phrase** erhalten — Seed-Phrase importieren
 
 Danach prüfen Sie die richtige Adresse, wechseln Sie in das Netzwerk der Token und kontrollieren Sie den Saldo.
 

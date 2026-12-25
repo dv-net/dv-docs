@@ -99,7 +99,6 @@
   "TRON processing settings": "Настройки процессинга TRON",
     "TRON network overview": "Блокчейн TRON - как устроена сеть",
     "Wrong network deposit": "Депозит в неподдерживаемой сети",
-    "Export private keys": "Экспорт приватных ключей",
     "Seed phrase: export, import, and address lookup": "Сид-фраза: экспорт, импорт и поиск адресов",
     "Import keys into a crypto wallet": "Импорт ключей в криптовалютный кошелёк",
   "jsonTitles": {

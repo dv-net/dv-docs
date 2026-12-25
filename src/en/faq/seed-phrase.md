@@ -6,10 +6,17 @@ The seed phrase is your merchant’s master secret. All hot-wallet addresses are
 
 ## Exporting the seed phrase
 
-1. Go to **Transfers → Hot Wallets**
-2. Click **Download seed phrases** in the upper-right corner
-3. Complete two-factor authentication
-4. Save the file somewhere secure
+The control panel does not download the seed phrase. The seed is stored in `dv-signer` and is shown only on the server where `dv-signer` is installed.
+
+1. Connect to the `dv-signer` server. If it is on the same server as the merchant, use that server.
+2. If the vault is locked: `sudo dv-signer admin unlock`
+3. List the keys: `sudo dv-signer admin list-keys`. The key identifier is in the **KEY ID** column.
+4. Show the seed: `sudo dv-signer admin export-mnemonic <key_id>`.
+   - The command asks for the master password again.
+   - The phrase is printed only to the terminal (`/dev/tty`), not to stdout and not to a file. Run it without redirecting output.
+   - A repeat display on this signer is allowed by default after 10 minutes (`vault.export_interval` / `DV_SIGNER_VAULT_EXPORT_INTERVAL`).
+   - After writing the phrase down, press Enter: the screen and scrollback are cleared. tmux/screen do not clear their own scrollback.
+   - If the command showed a BIP39 passphrase, keep it together with the seed.
 
 > Prefer storing the seed phrase on paper or on an offline device that is not connected to the internet.
 
@@ -21,7 +28,7 @@ Importing the seed phrase gives access to all merchant addresses through a stand
 
 1. Install [MetaMask](https://metamask.io)
 2. On the welcome screen choose **Import an existing wallet**
-3. Enter the seed phrase (12 or 24 words) in order
+3. Enter the seed phrase (12 or 24 words) in order. If a BIP39 passphrase was shown, enter it as well
 4. Set a password and finish setup
 5. Switch to the network you need from the top menu
 
@@ -31,13 +38,13 @@ Importing the seed phrase gives access to all merchant addresses through a stand
 
 1. Install [OKX Wallet](https://www.okx.com/web3)
 2. Choose **Import wallet → Seed phrase**
-3. Enter the seed phrase in order
+3. Enter the seed phrase in order. If a BIP39 passphrase was shown, enter it as well
 4. Set a password and finish setup
 5. In the wallet section pick the network or coin you need
 
 > OKX Wallet supports EVM networks, Bitcoin, Bitcoin Cash, and more — useful when you work across several chains.
 
-## Finding deposit addresses from the seed phrase
+## Finding deposit addresses from the seed phrase {#deposit-addresses}
 
 DV.net generates deposit addresses using standard derivation paths. With the seed phrase you can reproduce any address manually.
 
@@ -66,7 +73,7 @@ A dedicated tool that lists derived addresses with indices and private keys is t
 
 1. Open [iancoleman.io/bip39](https://iancoleman.io/bip39/) and save the page offline (Ctrl+S / Cmd+S)
 2. Go offline and open the saved file in the browser
-3. In **BIP39 Mnemonic**, enter the seed phrase
+3. In **BIP39 Mnemonic**, enter the seed phrase. If a BIP39 passphrase was shown, enter it as well
 4. Under **Coin**, pick the asset:
    - `ETH — Ethereum` for all EVM chains (Ethereum, Base, BNB Chain, Polygon, etc.)
    - `BTC — Bitcoin` for Bitcoin Legacy or SegWit

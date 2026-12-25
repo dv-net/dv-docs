@@ -6,10 +6,17 @@ Die Seed-Phrase ist der Master-Schlüssel Ihres Händlers. Alle Hot-Wallet-Adres
 
 ## Seed-Phrase exportieren
 
-1. **Transfers → Hot Wallets**
-2. **Download seed phrases** oben rechts klicken
-3. Zwei-Faktor-Authentifizierung
-4. Datei sicher speichern
+Das Control Panel lädt die Seed-Phrase nicht herunter. Die Seed liegt in `dv-signer` und wird nur auf dem Server angezeigt, auf dem `dv-signer` installiert ist.
+
+1. Verbinden Sie sich mit dem Server von `dv-signer`. Liegt er auf demselben Server wie der Händler, nutzen Sie diesen Server.
+2. Ist der Tresor gesperrt: `sudo dv-signer admin unlock`
+3. Schlüssel auflisten: `sudo dv-signer admin list-keys`. Die Schlüsselkennung steht in der Spalte **KEY ID**.
+4. Seed anzeigen: `sudo dv-signer admin export-mnemonic <key_id>`.
+   - Der Befehl fragt erneut nach dem Master-Passwort.
+   - Die Phrase wird nur im Terminal (`/dev/tty`) ausgegeben, nicht nach stdout und nicht in eine Datei. Ohne Umleitung der Ausgabe starten.
+   - Eine erneute Anzeige auf diesem Signer ist standardmäßig nach 10 Minuten möglich (`vault.export_interval` / `DV_SIGNER_VAULT_EXPORT_INTERVAL`).
+   - Nach dem Notieren Enter drücken: Bildschirm und Scrollback werden geleert. tmux/screen leeren ihren eigenen Scrollback nicht.
+   - Hat der Befehl eine BIP39-Passphrase angezeigt, bewahren Sie sie zusammen mit der Seed auf.
 
 > Auf Papier oder auf einem offline-Gerät ohne Internet speichern.
 
@@ -21,7 +28,7 @@ Der Import ermöglicht Zugriff auf alle Händler-Adressen über eine Standard-Kr
 
 1. [MetaMask](https://metamask.io) installieren
 2. **Import an existing wallet** wählen
-3. Seed-Phrase (12 oder 24 Wörter) in Reihenfolge eingeben
+3. Seed-Phrase (12 oder 24 Wörter) in Reihenfolge eingeben. Wurde eine BIP39-Passphrase angezeigt, diese ebenfalls eingeben
 4. Passwort setzen und Setup abschließen
 5. Netzwerk oben auswählen
 
@@ -31,13 +38,13 @@ Der Import ermöglicht Zugriff auf alle Händler-Adressen über eine Standard-Kr
 
 1. [OKX Wallet](https://www.okx.com/web3) installieren
 2. **Import wallet → Seed phrase**
-3. Seed-Phrase in Reihenfolge eingeben
+3. Seed-Phrase in Reihenfolge eingeben. Wurde eine BIP39-Passphrase angezeigt, diese ebenfalls eingeben
 4. Passwort setzen
 5. Gewünschtes Netzwerk bzw. Coin wählen
 
 > OKX bietet EVM, Bitcoin, Bitcoin Cash u. v. m.
 
-## Einzahlungsadressen aus der Seed-Phrase finden
+## Einzahlungsadressen aus der Seed-Phrase finden {#deposit-addresses}
 
 DV.net nutzt standardisierte Ableitungspfade (derivation paths).
 
@@ -66,7 +73,7 @@ Am einfachsten mit einem Tool, das alle abgeleiteten Adressen mit Indizes und Pr
 
 1. Seite öffnen und offline speichern (Strg+S / Cmd+S)
 2. Offline die gespeicherte Datei im Browser öffnen
-3. In **BIP39 Mnemonic** die Seed-Phrase eintragen
+3. In **BIP39 Mnemonic** die Seed-Phrase eintragen. Wurde eine BIP39-Passphrase angezeigt, diese ebenfalls eingeben
 4. Unter **Coin** wählen:
    - `ETH — Ethereum` für alle EVM-Ketten
    - `BTC — Bitcoin` für Legacy/SegWit

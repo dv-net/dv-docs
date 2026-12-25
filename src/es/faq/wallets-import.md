@@ -1,6 +1,6 @@
 # Importar claves a una billetera cripto
 
-Tras descargar una clave privada o frase semilla de DV.net necesita un monedero de un tercero. Aquí: MetaMask y OKX Wallet.
+Cuando ya tiene una clave privada o una frase semilla, necesita un monedero de un tercero. Aquí: MetaMask y OKX Wallet.
 
 ## Qué monedero usar
 
@@ -37,7 +37,7 @@ Instale solo desde el sitio oficial.
 > ⚠️ Sustituye el monedero actual de MetaMask. Respalde antes la frase de otra cuenta si existe.
 
 1. **Import an existing wallet**
-2. 12 o 24 palabras en orden
+2. 12 o 24 palabras en orden. Si se mostró una BIP39 passphrase, introdúzcala también
 3. Contraseña y finalizar
 
 Primera dirección automática; más con **Add account**.
@@ -81,7 +81,7 @@ Luego elija la red arriba.
 ### Importar frase semilla
 
 1. **Import wallet → Seed phrase**
-2. 12 o 24 palabras
+2. 12 o 24 palabras. Si se mostró una BIP39 passphrase, introdúzcala también
 3. Si pide ruta de derivación, use la tabla
 4. Contraseña
 

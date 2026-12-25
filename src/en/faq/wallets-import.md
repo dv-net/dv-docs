@@ -1,6 +1,6 @@
 # Import keys into a crypto wallet
 
-After you download a private key or seed phrase from DV.net, you need a third-party wallet to access the funds. This article covers two recommended options.
+Once you have a private key or seed phrase, you need a third-party wallet to access the funds. This article covers two recommended options.
 
 ## Which wallet to use
 
@@ -37,7 +37,7 @@ Install only from the official site — fake extensions exist.
 > ⚠️ Importing a seed phrase replaces the current MetaMask wallet. If MetaMask already holds another wallet, back up that wallet’s seed phrase first.
 
 1. On the welcome screen choose **Import an existing wallet**
-2. Enter the 12 or 24 words in the correct order
+2. Enter the 12 or 24 words in the correct order. If a BIP39 passphrase was shown, enter it as well
 3. Set a password and finish setup
 
 MetaMask shows the first address by default. For the next indices click **Add account** each time.
@@ -81,7 +81,7 @@ Then switch to the network you need in the top menu.
 ### Import seed phrase
 
 1. Choose **Import wallet → Seed phrase**
-2. Enter the 12 or 24 words in order
+2. Enter the 12 or 24 words in order. If a BIP39 passphrase was shown, enter it as well
 3. If prompted, set the derivation path (see table below)
 4. Set a password and finish import
 

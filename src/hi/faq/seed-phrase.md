@@ -6,10 +6,17 @@
 
 ## सीड निर्यात
 
-1. **Transfers → Hot Wallets**
-2. ऊपर दाएँ **Download seed phrases**
-3. टू-फैक्टर प्रमाणीकरण
-4. फ़ाइल सुरक्षित रखें
+कंट्रोल पैनल सीड वाक्यांश डाउनलोड नहीं करता। सीड `dv-signer` में संग्रहीत है और केवल उसी सर्वर पर दिखाई जाती है जहाँ `dv-signer` इंस्टॉल है।
+
+1. `dv-signer` सर्वर से कनेक्ट करें। यदि वह मर्चेंट वाले सर्वर पर ही है, उसी सर्वर का उपयोग करें।
+2. यदि तिजोरी लॉक है: `sudo dv-signer admin unlock`
+3. कुंजियों की सूची: `sudo dv-signer admin list-keys`। कुंजी पहचान **KEY ID** कॉलम में है।
+4. सीड दिखाएँ: `sudo dv-signer admin export-mnemonic <key_id>`।
+   - कमांड फिर से मास्टर पासवर्ड पूछती है।
+   - वाक्यांश केवल टर्मिनल (`/dev/tty`) पर छपता है, stdout या फ़ाइल में नहीं। आउटपुट रीडायरेक्ट न करें।
+   - इस signer पर दोबारा दिखाना डिफ़ॉल्ट रूप से 10 मिनट बाद होता है (`vault.export_interval` / `DV_SIGNER_VAULT_EXPORT_INTERVAL`)।
+   - लिख लेने के बाद Enter दबाएँ: स्क्रीन और scrollback साफ़ हो जाते हैं। tmux/screen अपना scrollback खुद साफ़ नहीं करते।
+   - यदि कमांड ने BIP39 passphrase दिखाई, उसे सीड के साथ रखें।
 
 > कागज या ऑफ़लाइन डिवाइस बेहतर है।
 
@@ -21,7 +28,7 @@
 
 1. [MetaMask](https://metamask.io) इंस्टॉल करें
 2. **Import an existing wallet**
-3. 12 या 24 शब्द क्रम से
+3. 12 या 24 शब्द क्रम से। यदि BIP39 passphrase दिखाई गई हो, उसे भी दर्ज करें
 4. पासवर्ड, सेटअप पूरा
 5. ऊपर से नेटवर्क चुनें
 
@@ -31,13 +38,13 @@
 
 1. [OKX Wallet](https://www.okx.com/web3)
 2. **Import wallet → Seed phrase**
-3. शब्द क्रम से
+3. शब्द क्रम से। यदि BIP39 passphrase दिखाई गई हो, उसे भी दर्ज करें
 4. पासवर्ड
 5. नेटवर्क/सिक्का चुनें
 
 > EVM, Bitcoin, Bitcoin Cash आदि।
 
-## जमा पते खोजना
+## जमा पते खोजना {#deposit-addresses}
 
 DV.net मानक व्युत्पत्ति पथ (derivation paths) उपयोग करता है।
 
@@ -66,7 +73,7 @@ DV.net मानक व्युत्पत्ति पथ (derivation paths) 
 
 1. साइट खोलकर सेव करें (Ctrl+S / Cmd+S)
 2. ऑफ़लाइन फ़ाइल ब्राउज़र में खोलें
-3. **BIP39 Mnemonic** में सीड
+3. **BIP39 Mnemonic** में सीड। यदि BIP39 passphrase दिखाई गई हो, उसे भी दर्ज करें
 4. **Coin**: EVM के लिए `ETH — Ethereum`; BTC/BCH अनुसार
 5. **Derivation Path**: **BIP44** या SegWit के लिए **BIP84**
 6. **Derived Addresses** तालिका

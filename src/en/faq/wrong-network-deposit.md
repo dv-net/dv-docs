@@ -34,7 +34,7 @@ Block explorer: [ChainApi](https://chainapi.org/).
 
 You need a **secret** to control the address that received the deposit on the other network: either the **private key** for that specific address or your merchant **seed phrase**.
 
-- If you are working with **one address**, **the private key** is usually enough. See [Export private keys](./export-keys.md) for how to export it.
+- If you are working with **one address**, **the private key** is usually enough. Show the seed phrase, then derive the key of that address: [Seed phrase: export, import, and address lookup](./seed-phrase.md).
 - If you want access via **all addresses** and may need to find the right one by index, use the **seed phrase**. See [Seed phrase: export, import, and address lookup](./seed-phrase.md).
 
 > ⚠️ **The private key and seed phrase grant full access to funds.** Never share them with third parties or store them in untrusted places.
@@ -43,8 +43,8 @@ You need a **secret** to control the address that received the deposit on the ot
 
 Import into a third-party wallet whichever access method you obtained:
 
-- if you exported a **private key** — import the private key
-- if you exported a **seed phrase** — import the seed phrase
+- if you obtained a **private key** — import the private key
+- if you obtained a **seed phrase** — import the seed phrase
 
 After import, confirm the correct address is shown, switch to the network where the tokens sit, and check the balance.
 

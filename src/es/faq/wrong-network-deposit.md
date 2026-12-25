@@ -34,7 +34,7 @@ Explorador: [ChainApi](https://chainapi.org/).
 
 Necesita un **secreto** para controlar la dirección que recibió el depósito en la otra red: la **clave privada** de esa dirección o la **frase semilla** del comercio.
 
-- Si trabaja con **una sola dirección**, normalmente basta la **clave privada**. Vea [Exportar claves privadas](./export-keys.md).
+- Si trabaja con **una sola dirección**, normalmente basta la **clave privada**. Muestre la frase semilla y derive la clave de esa dirección: [Frase semilla: exportar, importar y buscar direcciones](./seed-phrase.md).
 - Si necesita **todas las direcciones** y quizá el índice correcto, use la **frase semilla**. Vea [Frase semilla: exportar, importar y buscar direcciones](./seed-phrase.md).
 
 > ⚠️ **La clave privada y la frase semilla dan acceso total a los fondos.** No las comparta ni las guarde en lugares inseguros.
@@ -43,8 +43,8 @@ Necesita un **secreto** para controlar la dirección que recibió el depósito e
 
 Importe en un monedero de terceros el método que obtuvo:
 
-- **clave privada** — importar clave privada
-- **frase semilla** — importar frase semilla
+- si obtuvo una **clave privada** — importar clave privada
+- si obtuvo una **frase semilla** — importar frase semilla
 
 Confirme la dirección, cambie a la red de los tokens y revise el saldo.
 
